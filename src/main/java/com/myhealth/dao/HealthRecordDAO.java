@@ -1,21 +1,33 @@
 package com.myhealth.dao;
 
-import java.time.LocalDateTime;
-
 import com.myhealth.model.HealthRecord;
 
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 public class HealthRecordDAO {
+    private final Connection connection;
+
+    public HealthRecordDAO() {
+        this.connection = DatabaseManager.getInstance().getConnection();
+    }
+    
     //returns null until database is wired up
-    public HealthRecord login(String username, String password) {
-        return null;
-    }
-
-    public boolean createHealthRecord(int id, Double weight, Double temperature, 
-                          String note, LocalDateTime timestamp) {
+    public boolean addRecord() {
         return false;
     }
 
-    public boolean healthRecordExists(int id) {
+    public boolean updateRecord() {
         return false;
+    }
+
+    public boolean deleteRecord() {
+        return false;
+    }
+
+    public List<HealthRecord> getRecordsForDate(LocalDate date) {
+        return new ArrayList<>();
     }
 }
