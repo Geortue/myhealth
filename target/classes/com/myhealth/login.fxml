@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.myhealth.controller.LoginController"
+      alignment="CENTER"
+      spacing="16"
+      style="-fx-background-color: #f4f6f9;">
+
+    <padding>
+        <Insets top="60" bottom="60" left="80" right="80"/>
+    </padding>
+
+    <!-- Title -->
+    <Label text="MyHealth"
+           style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #2c7be5;"/>
+    <Label text="Personal Health Record System"
+           style="-fx-font-size: 13px; -fx-text-fill: #888;"/>
+
+    <!-- Card -->
+    <VBox spacing="12"
+          style="-fx-background-color: white;
+                 -fx-background-radius: 10;
+                 -fx-border-color: #e0e0e0;
+                 -fx-border-radius: 10;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 8, 0, 0, 2);">
+        <padding>
+            <Insets top="30" bottom="30" left="30" right="30"/>
+        </padding>
+
+        <Label text="Sign In" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+        <!-- Username -->
+        <Label text="Username" style="-fx-font-size: 13px; -fx-text-fill: #555;"/>
+        <TextField fx:id="usernameField"
+                   promptText="Enter your username"
+                   style="-fx-background-radius: 6;
+                          -fx-border-color: #ddd;
+                          -fx-border-radius: 6;
+                          -fx-padding: 8 12 8 12;"/>
+
+        <!-- Password -->
+        <Label text="Password" style="-fx-font-size: 13px; -fx-text-fill: #555;"/>
+        <PasswordField fx:id="passwordField"
+                       promptText="Enter your password"
+                       style="-fx-background-radius: 6;
+                              -fx-border-color: #ddd;
+                              -fx-border-radius: 6;
+                              -fx-padding: 8 12 8 12;"/>
+
+        <!-- Error message -->
+        <Label fx:id="errorLabel"
+               text=""
+               style="-fx-text-fill: #e74c3c; -fx-font-size: 12px;"/>
+
+        <!-- Login button -->
+        <Button text="Login"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                style="-fx-background-color: #2c7be5;
+                       -fx-text-fill: white;
+                       -fx-font-size: 14px;
+                       -fx-font-weight: bold;
+                       -fx-background-radius: 6;
+                       -fx-padding: 10 0 10 0;
+                       -fx-cursor: hand;"/>
+
+        <Separator/>
+
+        <!-- Sign up link -->
+        <HBox alignment="CENTER" spacing="6">
+            <Label text="Don't have an account?"
+                   style="-fx-font-size: 13px; -fx-text-fill: #555;"/>
+            <Hyperlink text="Sign Up"
+                       onAction="#handleGoToSignup"
+                       style="-fx-font-size: 13px; -fx-text-fill: #2c7be5;"/>
+        </HBox>
+
+    </VBox>
+</VBox>
