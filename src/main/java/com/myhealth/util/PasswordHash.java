@@ -5,7 +5,6 @@ import java.security.NoSuchAlgorithmException;
 
 /**
  * Utility class for hashing passwords using SHA-256.
- * Passwords are never stored in plaintext.
  */
 public class PasswordHash {
 
