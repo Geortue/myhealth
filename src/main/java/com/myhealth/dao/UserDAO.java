@@ -1,7 +1,7 @@
 package com.myhealth.dao;
 
 import com.myhealth.model.User;
-import com.myhealth.util.PasswordHash;
+import com.myhealth.util.PasswordUtils;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -38,7 +38,7 @@ public class UserDAO {
                 String storedHash = rs.getString("password");
 
                 // Verify the entered password against the stored hash
-                if (PasswordHash.verify(password, storedHash)) {
+                if (PasswordUtils.verify(password, storedHash)) {
                     return new User(
                         rs.getInt("id"),
                         rs.getString("username"),
@@ -72,7 +72,7 @@ public class UserDAO {
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, username);
-            stmt.setString(2, PasswordHash.hash(password)); 
+            stmt.setString(2, PasswordUtils.hash(password)); 
             stmt.setString(3, firstName);
             stmt.setString(4, lastName);
             stmt.executeUpdate();
@@ -137,7 +137,7 @@ public class UserDAO {
         String sql = "UPDATE users SET password = ? WHERE id = ?";
 
         try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, PasswordHash.hash(newPassword));
+            stmt.setString(1, PasswordUtils.hash(newPassword));
             stmt.setInt(2, userId);
             stmt.executeUpdate();
             return true;

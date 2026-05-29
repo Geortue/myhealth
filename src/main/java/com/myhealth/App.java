@@ -18,7 +18,7 @@ public class App extends Application {
         );
         stage.setScene(new Scene(loader.load(), 500, 500));
         stage.setTitle("MyHealth - Login");
-        stage.setResizable(true);
+        stage.setResizable(false);
 
         // Close DB connection when window is closed
         stage.setOnCloseRequest(e -> DatabaseManager.getInstance().closeConnection());

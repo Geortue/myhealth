@@ -71,7 +71,7 @@ public class DatabaseManager {
                     temperature    REAL,
                     blood_pressure TEXT,
                     note           TEXT,
-                    record_date    TEXT    NOT NULL,
+                    timestamp    TEXT    NOT NULL,
                     FOREIGN KEY (user_id) REFERENCES users(id)
                 );
                 """;

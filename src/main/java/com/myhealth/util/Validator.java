@@ -16,8 +16,8 @@ public class Validator {
     public static boolean isValidPassword(String password) {
         if (password == null || password.length() < 8) return false;
 
-        boolean hasUpper   = false;
-        boolean hasDigit   = false;
+        boolean hasUpper = false;
+        boolean hasDigit = false;
         boolean hasSpecial = false;
 
         for (char c : password.toCharArray()) {

@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 /**
  * Utility class for hashing passwords using SHA-256.
  */
-public class PasswordHash {
+public class PasswordUtils {
 
     /**
      * Hashes a plaintext password using SHA-256.

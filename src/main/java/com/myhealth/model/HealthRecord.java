@@ -13,12 +13,12 @@ public class HealthRecord {
     private String timestamp;
 
     // Constructor
-    public HealthRecord(int id, int userId, Double weight, Double temperature, String note, String timestamp) {
+    public HealthRecord(int id, int userId, Double weight, Double temperature, String bloodPressure, String note, String timestamp) {
         this.id = id;
         this.userId = userId;
         this.weight = weight;
         this.temperature = temperature;
-        this.bloodPressure = null; 
+        this.bloodPressure = bloodPressure; 
         this.note = note;
         this.timestamp = timestamp;
     }
@@ -31,7 +31,7 @@ public class HealthRecord {
     public Double getTemperature() { return temperature; }
     public String getBloodPressure() { return bloodPressure; }
     public String getNote() { return note; }
-    public String getRecordDate() { return timestamp; }
+    public String getTimeStamp() { return timestamp; }
 
     // Setters
 
@@ -39,8 +39,8 @@ public class HealthRecord {
     public void setTemperature(Double temperature) { this.temperature = temperature; }
     public void setBloodPressure(String bloodPressure) { this.bloodPressure = bloodPressure; }
     public void setNote(String note) { this.note = note; }
-    public void setRecordDate(String recordDate) { this.timestamp = recordDate; }
-    
+    public void setTimeStamp(String timeStamp) { this.timestamp = timeStamp; }
+
     /**
      * Returns a formatted summary of the record for display purposes.
      */

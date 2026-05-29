@@ -1,2 +1,12 @@
+com\myhealth\model\HealthRecord.class
+com\myhealth\dao\UserDAO.class
+com\myhealth\controller\DashboardController.class
+com\myhealth\controller\LoginController.class
+com\myhealth\util\PasswordHash.class
+com\myhealth\dao\HealthRecordDAO.class
+com\myhealth\model\User.class
+com\myhealth\util\Validator.class
 module-info.class
 com\myhealth\App.class
+com\myhealth\dao\DatabaseManager.class
+com\myhealth\controller\SignupController.class
