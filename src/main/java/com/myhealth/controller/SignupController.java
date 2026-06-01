@@ -96,7 +96,7 @@ public class SignupController {
                 getClass().getResource("/com/myhealth/login.fxml")
             );
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load(), 500, 500));
+            stage.setScene(new Scene(loader.load(), 1000, 1000));
             stage.setTitle("MyHealth - Login");
         } catch (Exception e) {
             showError("Could not return to login screen.");

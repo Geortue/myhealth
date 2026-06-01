@@ -110,38 +110,72 @@ public class AppTest {
      */
     @Test
     @org.junit.jupiter.api.Order(3)
-    void testNoteWordCount() {
-        // Exactly 50 words — valid
-        String fiftyWords = "word ".repeat(50).trim();
-        assertTrue(
-            Validator.isValidNote(fiftyWords),
-            "A 50-word note should be valid."
-        );
-        assertEquals(50, Validator.countWords(fiftyWords),
-            "Word count should be exactly 50.");
+    void testNoteValidation() {
+        // Under 250 chars and under 50 space-parts — valid
+        assertTrue(Validator.isValidNote("This is a short note."),
+            "Short note should be valid.");
 
-        // 51 words — invalid
-        String fiftyOneWords = "word ".repeat(51).trim();
-        assertFalse(
-            Validator.isValidNote(fiftyOneWords),
-            "A 51-word note should be invalid."
-        );
+        // Exactly 249 characters — valid
+        String chars249 = "a".repeat(249);
+        assertTrue(Validator.isValidNote(chars249),
+            "249 character note should be valid.");
 
-        // Empty note — valid (note is optional)
-        assertTrue(
-            Validator.isValidNote(""),
-            "An empty note should be valid."
-        );
+        // Exactly 250 characters — invalid
+        String chars250 = "a".repeat(250);
+        assertFalse(Validator.isValidNote(chars250),
+            "250 character note should be invalid.");
+
+        // 49 space-separated parts — valid
+        String fortyNineParts = "word ".repeat(48).trim() + " word"; // 49 parts
+        assertTrue(Validator.isValidNote(fortyNineParts),
+            "49 space-separated parts should be valid.");
+
+        // 50 space-separated parts — invalid
+        String fiftyParts = "word ".repeat(49).trim() + " word"; // 50 parts
+        assertFalse(Validator.isValidNote(fiftyParts),
+            "50 space-separated parts should be invalid.");
+
+        // Empty note — valid (optional field)
+        assertTrue(Validator.isValidNote(""),
+            "Empty note should be valid.");
 
         // Null note — valid
-        assertTrue(
-            Validator.isValidNote(null),
-            "A null note should be valid."
-        );
+        assertTrue(Validator.isValidNote(null),
+            "Null note should be valid.");
     }
-
     // ─────────────────────────────────────────────────────────────────
-    // Test 4: Password hashing
+    // Test 4: Health field validation
+    // ─────────────────────────────────────────────────────────────────
+    /**
+     * Validates weight, temperature, and blood pressure formats.
+     */
+    @Test
+    @org.junit.jupiter.api.Order(4)
+    void testHealthFieldValidation() {
+        // Weight
+        assertTrue(Validator.isValidWeight("65"),"Integer weight should be valid.");
+        assertTrue(Validator.isValidWeight("65.5"),"Decimal weight should be valid.");
+        assertTrue(Validator.isValidWeight(""),"Empty weight should be valid.");
+        assertFalse(Validator.isValidWeight("65kg"),"Weight with unit should be invalid.");
+        assertFalse(Validator.isValidWeight("sixty"),"Text weight should be invalid.");
+
+        // Temperature
+        assertTrue(Validator.isValidTemperature("36"),"Integer temp should be valid.");
+        assertTrue(Validator.isValidTemperature("36.8"),"Decimal temp should be valid.");
+        assertTrue(Validator.isValidTemperature(""),"Empty temp should be valid.");
+        assertFalse(Validator.isValidTemperature("36.8°C"),"Temp with unit should be invalid.");
+        assertFalse(Validator.isValidTemperature("normal"),"Text temp should be invalid.");
+
+        // Blood pressure
+        assertTrue(Validator.isValidBloodPressure("120/80"),"Standard BP should be valid.");
+        assertTrue(Validator.isValidBloodPressure("135/90"),"Another BP should be valid.");
+        assertTrue(Validator.isValidBloodPressure(""),"Empty BP should be valid.");
+        assertFalse(Validator.isValidBloodPressure("120 over 80"),"Text BP should be invalid.");
+        assertFalse(Validator.isValidBloodPressure("120/80 mmHg"),"BP with unit should be invalid.");
+        assertFalse(Validator.isValidBloodPressure("high"),"Text-only BP should be invalid.");
+    }
+    // ─────────────────────────────────────────────────────────────────
+    // Test 5: Password hashing
     // ─────────────────────────────────────────────────────────────────
 
     /**
@@ -149,7 +183,7 @@ public class AppTest {
      * and verify() should correctly match the hash.
      */
     @Test
-    @org.junit.jupiter.api.Order(4)
+    @org.junit.jupiter.api.Order(5)
     void testPasswordHashing() {
         String plaintext = "MyPassword@99";
         String hashed = PasswordUtils.hash(plaintext);
@@ -180,7 +214,7 @@ public class AppTest {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    // Test 5: Username uniqueness check
+    // Test 6: Username uniqueness check
     // ─────────────────────────────────────────────────────────────────
 
     /**
@@ -188,7 +222,7 @@ public class AppTest {
      * and false for one that doesn't exist.
      */
     @Test
-    @org.junit.jupiter.api.Order(5)
+    @org.junit.jupiter.api.Order(6)
     void testUsernameUniqueness() {
         // "testuser_junit" was registered in @BeforeAll
         assertTrue(
@@ -204,7 +238,7 @@ public class AppTest {
     }
 
     // ─────────────────────────────────────────────────────────────────
-    // Test 6: Login validation
+    // Test 7: Login validation
     // ─────────────────────────────────────────────────────────────────
 
     /**
@@ -212,7 +246,7 @@ public class AppTest {
      * and null for invalid credentials.
      */
     @Test
-    @org.junit.jupiter.api.Order(6)
+    @org.junit.jupiter.api.Order(7)
     void testLoginValidation() {
         // Valid credentials — should return a User object
         User user = userDAO.login("testuser_junit", "Test@1234");

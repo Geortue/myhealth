@@ -16,7 +16,7 @@ public class App extends Application {
         FXMLLoader loader = new FXMLLoader(
             getClass().getResource("/com/myhealth/login.fxml")
         );
-        stage.setScene(new Scene(loader.load(), 500, 500));
+        stage.setScene(new Scene(loader.load(), 1000, 1000));
         stage.setTitle("MyHealth - Login");
         stage.setResizable(false);
 

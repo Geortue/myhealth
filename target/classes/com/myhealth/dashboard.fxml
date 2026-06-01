@@ -2,108 +2,138 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.Insets?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
             fx:controller="com.myhealth.controller.DashboardController"
-            style="-fx-background-color: #f4f6f9;">
+            style="-fx-background-color: #0e0f11;">
 
-    <!--Top Navigation Bar-->
+    <!-- Top Navigation Bar -->
     <top>
         <HBox alignment="CENTER_LEFT"
-              spacing="12"
-              style="-fx-background-color: #2c7be5; -fx-padding: 14 24 14 24;">
+              spacing="10"
+              style="-fx-background-color: #141518;
+                     -fx-padding: 14 24 14 24;
+                     -fx-border-color: #2a2b30;
+                     -fx-border-width: 0 0 0.5 0;">
 
-            <Label text="MyHealth"
-                   style="-fx-font-size: 20px;
+            <Label text="MYHEALTH"
+                   style="-fx-font-size: 13px;
                           -fx-font-weight: bold;
-                          -fx-text-fill: white;"/>
+                          -fx-text-fill: #f0f1f3;
+                          -fx-letter-spacing: 0.08em;"/>
 
-            <!-- Spacer to push buttons to the right -->
             <Region HBox.hgrow="ALWAYS"/>
 
             <Button text="Edit Profile"
                     onAction="#handleEditProfile"
-                    style="-fx-background-color: rgba(255,255,255,0.2);
-                           -fx-text-fill: white;
-                           -fx-background-radius: 6;
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #9a9ca4;
+                           -fx-border-color: #2e2f35;
+                           -fx-border-width: 0.5;
+                           -fx-border-radius: 5;
+                           -fx-background-radius: 5;
                            -fx-cursor: hand;
+                           -fx-font-size: 11px;
                            -fx-padding: 6 14 6 14;"/>
 
             <Button text="Change Password"
                     onAction="#handleChangePassword"
-                    style="-fx-background-color: rgba(255,255,255,0.2);
-                           -fx-text-fill: white;
-                           -fx-background-radius: 6;
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #9a9ca4;
+                           -fx-border-color: #2e2f35;
+                           -fx-border-width: 0.5;
+                           -fx-border-radius: 5;
+                           -fx-background-radius: 5;
                            -fx-cursor: hand;
+                           -fx-font-size: 11px;
                            -fx-padding: 6 14 6 14;"/>
 
             <Button text="Log Out"
                     onAction="#handleLogout"
-                    style="-fx-background-color: #e74c3c;
-                           -fx-text-fill: white;
-                           -fx-background-radius: 6;
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #c06060;
+                           -fx-border-color: #3a1f1f;
+                           -fx-border-width: 0.5;
+                           -fx-border-radius: 5;
+                           -fx-background-radius: 5;
                            -fx-cursor: hand;
+                           -fx-font-size: 11px;
                            -fx-padding: 6 14 6 14;"/>
         </HBox>
     </top>
 
-    <!--Main Content-->
+    <!-- Main Content -->
     <center>
-        <VBox spacing="16" style="-fx-padding: 24;">
+        <VBox spacing="14" style="-fx-padding: 28;">
 
-            <!-- Welcome card -->
+            <!-- Welcome Card -->
             <VBox spacing="4"
-                  style="-fx-background-color: white;
-                         -fx-background-radius: 10;
-                         -fx-border-color: #e0e0e0;
-                         -fx-border-radius: 10;
-                         -fx-padding: 20;">
+                  style="-fx-background-color: #141518;
+                         -fx-border-color: #2a2b30;
+                         -fx-border-width: 0.5;
+                         -fx-border-radius: 8;
+                         -fx-background-radius: 8;
+                         -fx-padding: 22 24 22 24;">
                 <Label fx:id="welcomeLabel"
-                       text="Welcome!"
-                       style="-fx-font-size: 22px;
+                       text="Welcome back!"
+                       style="-fx-font-size: 18px;
                               -fx-font-weight: bold;
-                              -fx-text-fill: #2c7be5;"/>
+                              -fx-text-fill: #e8eaf0;"/>
                 <Label fx:id="subLabel"
                        text=""
-                       style="-fx-font-size: 13px; -fx-text-fill: #888;"/>
+                       style="-fx-font-size: 11px;
+                              -fx-text-fill: #565860;
+                              -fx-letter-spacing: 0.04em;"/>
             </VBox>
 
-            <!-- Records section header -->
-            <HBox alignment="CENTER_LEFT" spacing="12">
-                <Label text="Health Records"
-                       style="-fx-font-size: 16px;
+            <!-- Section Header -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="HEALTH RECORDS"
+                       style="-fx-font-size: 10px;
                               -fx-font-weight: bold;
-                              -fx-text-fill: #333;"/>
+                              -fx-text-fill: #565860;
+                              -fx-letter-spacing: 0.12em;"/>
                 <Region HBox.hgrow="ALWAYS"/>
                 <Button text="+ New Record"
                         onAction="#handleNewRecord"
-                        style="-fx-background-color: #2c7be5;
-                               -fx-text-fill: white;
-                               -fx-background-radius: 6;
+                        style="-fx-background-color: #0e1820;
+                               -fx-text-fill: #6a9cc8;
+                               -fx-border-color: #2a3a4a;
+                               -fx-border-width: 0.5;
+                               -fx-border-radius: 5;
+                               -fx-background-radius: 5;
                                -fx-cursor: hand;
-                               -fx-padding: 7 16 7 16;
-                               -fx-font-weight: bold;"/>
+                               -fx-font-size: 11px;
+                               -fx-padding: 6 14 6 14;"/>
                 <Button text="Export Records"
                         onAction="#handleExport"
-                        style="-fx-background-color: #27ae60;
-                               -fx-text-fill: white;
-                               -fx-background-radius: 6;
+                        style="-fx-background-color: transparent;
+                               -fx-text-fill: #5a9a70;
+                               -fx-border-color: #1a3a28;
+                               -fx-border-width: 0.5;
+                               -fx-border-radius: 5;
+                               -fx-background-radius: 5;
                                -fx-cursor: hand;
-                               -fx-padding: 7 16 7 16;"/>
+                               -fx-font-size: 11px;
+                               -fx-padding: 6 14 6 14;"/>
             </HBox>
 
-            <!-- Message label (errors / info) -->
+            <!-- Message Label -->
             <Label fx:id="messageLabel"
                    text=""
-                   style="-fx-font-size: 12px;"/>
+                   style="-fx-font-size: 10px;
+                          -fx-text-fill: #46484e;
+                          -fx-letter-spacing: 0.03em;"/>
 
-            <!-- Records list -->
+            <!-- Records List -->
             <ScrollPane fitToWidth="true"
                         style="-fx-background-color: transparent;
-                               -fx-background: transparent;"
+                               -fx-background: transparent;
+                               -fx-border-color: transparent;"
                         VBox.vgrow="ALWAYS">
-                <VBox fx:id="recordsContainer" spacing="10"/>
+                <VBox fx:id="recordsContainer" spacing="8"/>
             </ScrollPane>
 
         </VBox>

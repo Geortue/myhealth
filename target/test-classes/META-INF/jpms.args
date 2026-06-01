@@ -1,0 +1,4 @@
+--patch-module
+com.myhealth=_
+--add-reads
+com.myhealth=ALL-UNNAMED

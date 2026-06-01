@@ -58,7 +58,7 @@ public class LoginController {
                 getClass().getResource("/com/myhealth/signup.fxml")
             );
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load(), 500, 600));
+            stage.setScene(new Scene(loader.load(), 1000, 1000));
             stage.setTitle("MyHealth - Sign Up");
         } catch (Exception e) {
             showError("Could not load signup screen.");
@@ -73,7 +73,7 @@ public class LoginController {
                 getClass().getResource("/com/myhealth/dashboard.fxml")
             );
             Stage stage = (Stage) usernameField.getScene().getWindow();
-            stage.setScene(new Scene(loader.load(), 700, 550));
+            stage.setScene(new Scene(loader.load(), 1000, 1000));
             stage.setTitle("MyHealth - Dashboard");
 
             // Pass the logged-in user to the dashboard controller
